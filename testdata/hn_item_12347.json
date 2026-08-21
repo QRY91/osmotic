@@ -1,0 +1,11 @@
+{
+  "id": 12347,
+  "type": "story",
+  "by": "tptacek",
+  "time": 1738533600,
+  "title": "Understanding memory safety beyond Rust",
+  "text": "I've been thinking about memory safety approaches that go beyond what Rust offers...",
+  "score": 210,
+  "descendants": 87,
+  "kids": [12350]
+}

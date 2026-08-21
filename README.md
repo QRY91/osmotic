@@ -1,176 +1,121 @@
-# Osmotic News 🧠
+# osmotic
 
-**Passive world-state awareness without the engagement trap**
+Local-first OSINT toolkit. Collect, analyze, publish. Stay informed without getting sucked in.
 
-## 🤖 AI Collaboration Transparency
+Osmotic pulls public information from RSS feeds, Hacker News, Reddit, web pages, and local documents into a single SQLite database. A local LLM (via Ollama) extracts entities, classifies topics, detects cross-source patterns, and tracks confidence over time. Output is static HTML or flat exports — no cloud, no accounts, no runtime dependencies.
 
-This project documentation and development has been enhanced through systematic AI collaboration following QRY Labs methodology:
+## Install
 
-- **Human-Centered Development**: All core functionality, architecture decisions, and strategic direction remain human-controlled
-- **AI-Enhanced Documentation**: AI assistants help improve documentation quality and systematic presentation
-- **Transparent Attribution**: AI collaboration is acknowledged openly as part of QRY's commitment to ethical technology use
-- **Information Processing Focus**: Osmotic explores AI-assisted pattern recognition while maintaining user privacy and control
-- **Systematic Methodology**: AI collaboration follows structured procedures documented in `/ai/` directory
-
-**Core Principle**: AI enhances human capability rather than replacing human judgment. Osmotic exemplifies this by using AI to process information patterns while keeping awareness and decision-making under human control.
-
-## The Problem
-
-You need to know what's happening in the world to build meaningful solutions, but news consumption actively undermines the focus needed to build those solutions. Current news platforms optimize for engagement, not awareness.
-
-## The Solution
-
-**Osmotic absorption of world patterns** - know what people are going through without getting sucked into the media engagement machine.
-
-## Core Philosophy
-
-> "I want to know what's going on in the world, to phone home. That's the energy."
-
-- **Pull-based awareness** - No feeds, no notifications, no algorithms
-- **Pattern recognition over event reporting** - "Conflicts continue in [region]" vs "Latest explosion kills 3"
-- **Local processing** - Your awareness patterns stay private
-- **Anti-engagement architecture** - Purely informational, zero dopamine hooks
-
-## How It Works
-
-### Daily Processing
-1. **RSS Aggregation** - Pull from diverse, global news sources
-2. **Pattern Extraction** - Local LLM identifies persistent themes
-3. **Accumulative Intelligence** - Build multi-day understanding
-4. **Confidence Scoring** - Rate patterns by source diversity and persistence
-
-### On-Demand Awareness
 ```bash
-# Quick world state check
+go install github.com/qry/osmotic/cmd/osmotic@latest
+```
+
+Or build from source:
+
+```bash
+git clone https://github.com/qry/osmotic
+cd osmotic
+go build ./cmd/osmotic
+```
+
+Requires Go 1.21+. Builds with `CGO_ENABLED=0` (pure Go SQLite via `modernc.org/sqlite`).
+
+## Quick start
+
+```bash
+osmotic init
+osmotic sources add --type=rss --url=https://hnrss.org/frontpage
+osmotic sources add --type=hn --stories=topstories
+osmotic collect
 osmotic status
-
-# Secret agent briefing (self-destructs in 30s)
-osmotic status --secret-agent
-
-# Optional lockout after briefing
-osmotic status --secret-agent --lockout=10m
-
-# Focused deep dive
-osmotic deep --region=asia --topic=economy
-
-# Context for your work
-osmotic relevance --project=your-project
-
-# Source health check
-osmotic health
 ```
 
-## Design Principles
+## Commands
 
-### Intelligence Over Noise
-- **Multi-day pattern recognition** - Ignore single-day spikes
-- **Source diversity weighting** - Cross-validate across political spectrum
-- **Factuality scoring** - Weight reliable sources higher
-- **Geographic clustering** - Understand regional perspectives
+```
+osmotic init                                       Create config and database
+osmotic sources list|add|enable|disable|remove      Manage monitored sources
+osmotic collect [--source=X]                        Collect from sources
+osmotic ingest --file=PATH                          Ingest local files or directories
+osmotic analyze [--pass=X] [--source=X]             Run LLM analysis pipeline
+osmotic entities [--name=X] [--type=X] [--related=X]  Query extracted entities
+osmotic deep --topic=X|--entity=X|--pattern=N       Focused LLM synthesis
+osmotic publish [--output=DIR] [--topic=X]          Generate static HTML site
+osmotic export --format=FMT --output=FILE           Export (csv/json/sqlite/gephi)
+osmotic status [--source=X] [--days=N]              Status briefing
+```
 
-### Privacy-First Architecture
-- **100% local processing** - No cloud APIs for content analysis
-- **Configurable source diversity** - Avoid echo chambers
-- **Zero telemetry** - Your awareness patterns remain private
-- **Offline capable** - Cached patterns work without internet
+## Sources
 
-### Anti-Engagement Features
-- **No personalization** - Same patterns for everyone
-- **No recommendations** - Pure information, no suggestions
-- **No feeds** - Completely pull-based interaction
-- **No notifications** - Check when YOU want to know
-- **Self-destruct briefings** - `--secret-agent` mode auto-closes after 30s
-- **Optional lockout** - Prevent tool access for specified duration
+| Type | Add command | Notes |
+|------|-----------|-------|
+| RSS/Atom | `--type=rss --url=URL` | Any RSS or Atom feed |
+| Hacker News | `--type=hn --stories=topstories` | topstories, newstories, beststories |
+| Reddit | `--type=reddit --subreddit=NAME` | JSON API, optional `--sort=hot\|new\|rising\|top` |
+| Web page | `--type=web --url=URL` | HTML text extraction, optional `--selector=#content` |
+| Documents | via `osmotic ingest` | PDF, text, CSV, JSON, HTML. Directories supported. |
 
-## Technical Stack
+## Analysis pipeline
 
-- **Go CLI** - Fast, reliable command-line interface
-- **Local LLM (Ollama)** - Private pattern recognition
-- **SQLite** - Time-series pattern storage
-- **RSS aggregation** - Multiple diverse sources
-- **No external dependencies** - Fully self-contained
+Requires a running [Ollama](https://ollama.com/) instance. Four passes, each independent:
 
-## Key Use Cases
+1. **Entity extraction** — people, organizations, locations, dates, events
+2. **Topic classification** — topic labels, narrative framing, sentiment
+3. **Cross-source correlation** — entities/topics appearing across multiple sources
+4. **Confidence scoring** — pattern accumulation, persistence, recency decay
 
-### Legal Landscape Monitoring
-Perfect for tracking gradually evolving domains that need awareness but aren't urgent:
-- **AI regulation developments** - Track policy changes across jurisdictions
-- **Privacy law evolution** - GDPR updates, new legislation, enforcement patterns
-- **Open source legal landscape** - License changes, patent developments, compliance shifts
-- **Tech industry regulation** - Antitrust actions, platform liability, content moderation
+## Config
 
-**The Worm Strategy**: Osmotic "worms its way" into daily awareness without urgency pressure:
+`~/.config/osmotic/config.toml`
+
+```toml
+[database]
+path = "~/.local/share/osmotic/osmotic.sqlite"
+
+[ollama]
+base_url = "http://localhost:11434"
+model = "mistral:7b"
+
+[collect]
+default_interval_minutes = 60
+
+[publish]
+output_dir = "./site"
+site_title = "Osmotic Archive"
+
+# Optional: route collection through Tor
+# [proxy]
+# socks5 = "127.0.0.1:9050"
+```
+
+## Architecture
+
+```
+pkg/schema/       QRY Item types, SQLite migrations
+pkg/store/        SQLite CRUD (WAL mode, pure Go driver)
+pkg/collector/    Collector interface + RSS, HN, Reddit, Web, Document implementations
+pkg/analysis/     Multi-pass LLM pipeline (entities, topics, correlation, confidence)
+pkg/ollama/       Ollama HTTP client
+pkg/publish/      Static HTML site generator (embedded templates)
+pkg/export/       CSV, JSON, SQLite, GEXF export
+internal/config/  TOML config loading
+internal/cli/     CLI command implementations
+```
+
+Everything normalizes to the QRY Item schema — one table, deterministic IDs, content checksums for dedup. The SQLite database is the integration layer: [DoggoWoof](https://github.com/QRY91/doggowoof) reads it in read-only mode for coordination detection and anomaly scoring.
+
+## DoggoWoof integration
+
+[DoggoWoof](https://github.com/QRY91/doggowoof) is the detection companion. It reads osmotic's database (read-only, `PRAGMA query_only`) and runs heuristics to find coordinated inauthentic behavior — temporal clustering, account behavior profiling, coordination scoring.
+
 ```bash
-# Legal landscape never urgent, but needs tracking
-osmotic status --domain=legal --confidence-threshold=60
-# "AI regulation momentum: increasing (67% confidence, 3-week trend)"
-# "Privacy enforcement: stable-high (74% confidence, cross-jurisdictional)"
+go install github.com/QRY91/doggowoof/cmd/doggowoof@latest
+ln -sf $(go env GOPATH)/bin/doggowoof $(go env GOPATH)/bin/doggo
+doggo init
+doggo sniff          # run detection against osmotic data
+doggo status         # dashboard
 ```
 
-### Competitive Intelligence
-- **Industry consolidation patterns** - M&A trends, market concentration
-- **Technology adoption cycles** - What's actually gaining traction vs. hype
-- **Funding landscape shifts** - Where capital is flowing, what's getting starved
-- **Talent movement patterns** - Brain drain indicators, skill demand shifts
+## License
 
-### Geopolitical Context for Tech Work
-- **Infrastructure stability** - Regional internet, power, political stability
-- **Economic policy impacts** - Trade, currency, regulatory environment changes
-- **Social movement patterns** - What communities are organizing around
-- **Crisis early warning** - Supply chain, energy, food security indicators
-
-## Integration with Existing Workflow
-
-### Daily Digest Integration (QRY Morning Startup)
-**Osmotic absorption without awareness** - insights gradually injected into morning routine:
-
-```bash
-# Enhanced morning startup procedure with osmotic insights
-osmotic digest --inject-into morning-briefing --threshold=65
-# Seamlessly worms relevant patterns into daily context
-# User becomes aware without being aware of the absorption process
-```
-
-**Integration with wherewasi**: Osmotic patterns become part of session context
-**Integration with uroboro**: World-state awareness informs project documentation
-**Integration with qryai**: Legal/competitive landscape feeds into AI assistant knowledge
-
-### Synergies with Your Projects
-- **🔍 WhereWasI** - Share context for AI handoffs, include osmotic world-state
-- **🚨 DoggoWoof** - RSS monitoring infrastructure, pattern-based alerting
-- **🐍 Uroboro** - Document how world events influence work decisions
-- **🤖 QryAI** - Inject gradual awareness into AI assistant context
-
-### Morning Routine Integration
-```bash
-osmotic digest --silent     # Background awareness injection
-wherewasI pull              # Switch to work context (now includes world patterns)
-# Focus on building with unconscious world-state awareness
-```
-
-## Example Outputs
-
-Instead of consuming dozens of articles about:
-- "Putin says X", "Ukraine reports Y", "NATO responds Z"
-- "Fed rate decision", "Market drops 2%", "Inflation data"
-- "Tech company layoffs", "AI breakthrough", "Regulation proposal"
-- "EU AI Act update", "California privacy bill", "Patent lawsuit filed"
-
-You get distilled patterns:
-- "Eastern European military tensions: stable-high (85% confidence, 14-day pattern)"
-- "Global economic uncertainty: trending upward (72% confidence, cross-validated)"
-- "Tech sector consolidation: regulatory pressure increasing (3-week trend)"
-- "AI governance momentum: accelerating globally (78% confidence, 5-jurisdiction pattern)"
-- "Open source legal landscape: stable with patent activity uptick (2-week trend)"
-
-## Status
-
-**Conceptual Design Phase** - Architecture defined, ready for implementation
-
-## Getting Started
-
-*Coming soon - CLI implementation and RSS source configuration*
-
----
-
-*"Know what people are going through, without getting trapped in the engagement machine."* 
+MIT

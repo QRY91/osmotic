@@ -2,121 +2,82 @@ package main
 
 import (
 	"fmt"
+	"log/slog"
 	"os"
 
-	"github.com/spf13/cobra"
+	"github.com/qry/osmotic/internal/cli"
+
+	// Register collectors
+	_ "github.com/qry/osmotic/pkg/collector"
 )
 
-var rootCmd = &cobra.Command{
-	Use:   "osmotic",
-	Short: "Osmotic News - World awareness without engagement addiction",
-	Long: `
-🧠 Osmotic News - Pattern-Based Awareness Engine
-
-Absorb world patterns, not noise. Know what people are going through 
-without getting trapped in the media engagement machine.
-
-The 30-Second Test: Get world awareness and return to focused work.
-`,
-}
-
-var statusCmd = &cobra.Command{
-	Use:   "status",
-	Short: "Quick world state check (30-second awareness)",
-	Long: `Quick world state awareness check.
-
-Flags:
-  --secret-agent    Self-destructing briefing (auto-closes after 30s)
-  --lockout         Lock out osmotic for specified duration after secret-agent mode`,
-	Run: func(cmd *cobra.Command, args []string) {
-		secretAgent, _ := cmd.Flags().GetBool("secret-agent")
-		lockout, _ := cmd.Flags().GetString("lockout")
-
-		if secretAgent {
-			fmt.Println("🕵️ MISSION BRIEFING - AUTO-DESTRUCT IN 30 SECONDS")
-			fmt.Println("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━")
-			fmt.Println("🧠 World State - High Confidence Patterns")
-			fmt.Println("(Pattern recognition not yet implemented)")
-			fmt.Println("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━")
-			if lockout != "" {
-				fmt.Printf("⏰ Lockout: %s after briefing\n", lockout)
-			}
-			fmt.Println("\n💣 This message will self-destruct...")
-			// TODO: Implement 30-second auto-close with countdown
-			// TODO: Implement optional lockout mechanism
-			return
-		}
-
-		fmt.Println("🧠 World State - High Confidence Patterns")
-		fmt.Println("(Pattern recognition not yet implemented)")
-		fmt.Println("\nRun 'osmotic init' to begin RSS source configuration.")
-		fmt.Println("\n💡 Try: osmotic status --secret-agent")
-	},
-}
-
-var initCmd = &cobra.Command{
-	Use:   "init",
-	Short: "Initialize RSS sources and local database",
-	Run: func(cmd *cobra.Command, args []string) {
-		fmt.Println("🔧 Initializing Osmotic News...")
-		fmt.Println("Setting up local SQLite database...")
-		fmt.Println("Configuring default RSS sources...")
-		fmt.Println("✅ Ready for daily pattern extraction")
-	},
-}
-
-var healthCmd = &cobra.Command{
-	Use:   "health",
-	Short: "Check source diversity and system health",
-	Run: func(cmd *cobra.Command, args []string) {
-		fmt.Println("📊 Source Health Check")
-		fmt.Println("(Health monitoring not yet implemented)")
-	},
-}
-
-var deepCmd = &cobra.Command{
-	Use:   "deep",
-	Short: "Focused deep dive into specific regions or topics",
-	Long: `Deep dive into specific areas when you need more context.
-
-Examples:
-  osmotic deep --region=europe
-  osmotic deep --topic=economy
-  osmotic deep --region=asia --topic=tech`,
-	Run: func(cmd *cobra.Command, args []string) {
-		region, _ := cmd.Flags().GetString("region")
-		topic, _ := cmd.Flags().GetString("topic")
-
-		fmt.Printf("🔍 Deep Dive")
-		if region != "" {
-			fmt.Printf(" - %s", region)
-		}
-		if topic != "" {
-			fmt.Printf(" - %s", topic)
-		}
-		fmt.Println()
-		fmt.Println("(Deep analysis not yet implemented)")
-	},
-}
-
-func init() {
-	rootCmd.AddCommand(statusCmd)
-	rootCmd.AddCommand(initCmd)
-	rootCmd.AddCommand(healthCmd)
-	rootCmd.AddCommand(deepCmd)
-
-	// Status command flags
-	statusCmd.Flags().Bool("secret-agent", false, "Self-destructing briefing mode (auto-closes after 30s)")
-	statusCmd.Flags().String("lockout", "", "Lock out osmotic for duration after secret-agent mode (e.g., '5m', '1h')")
-
-	// Deep command flags
-	deepCmd.Flags().StringP("region", "r", "", "Geographic region (europe, asia, americas, etc.)")
-	deepCmd.Flags().StringP("topic", "t", "", "Topic focus (economy, tech, politics, etc.)")
-}
-
 func main() {
-	if err := rootCmd.Execute(); err != nil {
-		fmt.Println(err)
+	slog.SetDefault(slog.New(slog.NewTextHandler(os.Stderr, &slog.HandlerOptions{
+		Level: slog.LevelWarn,
+	})))
+
+	if len(os.Args) < 2 {
+		printHelp()
+		return
+	}
+
+	switch os.Args[1] {
+	case "init":
+		cli.RunInit()
+	case "sources":
+		cli.RunSources(os.Args[2:])
+	case "collect":
+		cli.RunCollect(os.Args[2:])
+	case "ingest":
+		cli.RunIngest(os.Args[2:])
+	case "analyze":
+		cli.RunAnalyze(os.Args[2:])
+	case "entities":
+		cli.RunEntities(os.Args[2:])
+	case "deep":
+		cli.RunDeep(os.Args[2:])
+	case "publish":
+		cli.RunPublish(os.Args[2:])
+	case "export":
+		cli.RunExport(os.Args[2:])
+	case "archive":
+		cli.RunArchive(os.Args[2:])
+	case "status":
+		cli.RunStatus(os.Args[2:])
+	case "help", "-h", "--help":
+		printHelp()
+	case "version", "--version":
+		fmt.Println("osmotic v0.5.0")
+	default:
+		fmt.Fprintf(os.Stderr, "Unknown command: %s\n\n", os.Args[1])
+		printHelp()
 		os.Exit(1)
 	}
+}
+
+func printHelp() {
+	fmt.Println(`osmotic — local-first OSINT toolkit
+
+Usage:
+  osmotic init                          Create config and database
+  osmotic sources list                  List configured sources
+  osmotic sources add --type=rss --url=URL          Add RSS source
+  osmotic sources add --type=hn --stories=topstories  Add HN source
+  osmotic sources add --type=reddit --subreddit=NAME  Add Reddit source
+  osmotic sources add --type=web --url=URL             Add web page monitor
+  osmotic sources enable <id>           Enable a source
+  osmotic sources disable <id>          Disable a source
+  osmotic sources remove <id>           Remove a source
+  osmotic collect [--source=X]          Collect from sources
+  osmotic ingest --file=PATH            Ingest local files or directories
+  osmotic analyze [--pass=X] [--source=X]  Run LLM analysis pipeline
+  osmotic entities [--name=X] [--type=X] [--related=X]  Query entities
+  osmotic deep --topic=X|--entity=X|--pattern=N  Focused analysis
+  osmotic publish [--output=DIR] [--topic=X]  Generate static HTML site
+  osmotic export --format=FMT --output=FILE  Export data (csv/json/sqlite/gephi)
+  osmotic archive [--source=X] [--limit=N] [--wayback] [--status]  Archive web pages
+  osmotic status [--source=X] [--days=N] [--secret-agent]  Status briefing
+  osmotic help                          Show this help
+
+Collect, analyze, publish. Stay informed without getting sucked in.`)
 }

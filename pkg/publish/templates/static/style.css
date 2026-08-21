@@ -1,0 +1,150 @@
+/* osmotic archive — minimal CSS */
+:root {
+  --bg: #fafaf8;
+  --fg: #1a1a1a;
+  --muted: #666;
+  --border: #ddd;
+  --accent: #2563eb;
+  --accent-light: #eff6ff;
+  --source-rss: #e67e22;
+  --source-hn: #ff6600;
+  --source-reddit: #ff4500;
+  --source-document: #27ae60;
+  --source-web: #3498db;
+  --mono: "SF Mono", "Cascadia Code", "Fira Code", monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: var(--sans);
+  color: var(--fg);
+  background: var(--bg);
+  line-height: 1.6;
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+header {
+  border-bottom: 2px solid var(--fg);
+  padding-bottom: 1rem;
+  margin-bottom: 2rem;
+}
+
+header h1 { font-size: 1.5rem; letter-spacing: -0.02em; }
+header .meta { color: var(--muted); font-size: 0.85rem; margin-top: 0.25rem; }
+
+nav {
+  margin: 1rem 0;
+  display: flex;
+  gap: 1.5rem;
+  font-size: 0.9rem;
+}
+
+nav a { font-weight: 500; }
+
+h2 {
+  font-size: 1.15rem;
+  margin: 1.5rem 0 0.75rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.25rem;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.stat {
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.stat .label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.stat .value { font-size: 1.4rem; font-weight: 600; font-family: var(--mono); }
+
+.item-list { list-style: none; }
+
+.item-list li {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  gap: 0.75rem;
+  align-items: baseline;
+}
+
+.item-list li:last-child { border-bottom: none; }
+
+.source-tag {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  padding: 0.1rem 0.4rem;
+  border-radius: 3px;
+  white-space: nowrap;
+  color: #fff;
+  background: var(--muted);
+}
+
+.source-tag.rss { background: var(--source-rss); }
+.source-tag.hn { background: var(--source-hn); }
+.source-tag.reddit { background: var(--source-reddit); }
+.source-tag.document { background: var(--source-document); }
+.source-tag.web { background: var(--source-web); }
+
+.item-title { flex: 1; }
+.item-age { color: var(--muted); font-size: 0.8rem; white-space: nowrap; }
+
+.entity-table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+.entity-table th,
+.entity-table td { text-align: left; padding: 0.4rem 0.75rem; border-bottom: 1px solid var(--border); }
+.entity-table th { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; }
+.entity-table tr:hover { background: var(--accent-light); }
+
+.entity-detail { margin-bottom: 2rem; }
+.entity-detail h3 { font-size: 1rem; margin-bottom: 0.25rem; }
+.entity-detail .type { color: var(--muted); font-size: 0.85rem; }
+.entity-detail .mentions { margin-top: 0.5rem; }
+
+.related-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.related-tag {
+  font-size: 0.8rem;
+  padding: 0.2rem 0.5rem;
+  background: var(--accent-light);
+  border-radius: 3px;
+}
+
+.timeline-entry {
+  padding: 0.75rem 0;
+  border-left: 2px solid var(--border);
+  padding-left: 1rem;
+  margin-left: 0.5rem;
+}
+
+.timeline-entry .date {
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-family: var(--mono);
+}
+
+footer {
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.8rem;
+  color: var(--muted);
+}

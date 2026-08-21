@@ -1,0 +1,13 @@
+Meeting Notes - January 2026
+
+Attendees: Alice Smith, Bob Johnson
+Location: Brussels, Belgium
+
+Discussion topics:
+1. The Acme Corp acquisition of Widget Inc was reviewed.
+2. Financial regulation updates from the EU Commission.
+3. Next steps for the open source initiative.
+
+Action items:
+- Alice to prepare the compliance report
+- Bob to schedule follow-up with Widget Inc

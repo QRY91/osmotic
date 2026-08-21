@@ -1,0 +1,86 @@
+{
+  "kind": "Listing",
+  "data": {
+    "after": "t3_after123",
+    "children": [
+      {
+        "kind": "t3",
+        "data": {
+          "name": "t3_abc001",
+          "id": "abc001",
+          "subreddit": "technology",
+          "title": "New open source tool for data analysis",
+          "author": "tech_user",
+          "selftext": "I built a new tool for analyzing open data sets. It processes CSV and JSON files locally without sending data to any cloud service.",
+          "selftext_html": "<p>I built a new tool...</p>",
+          "url": "https://www.reddit.com/r/technology/comments/abc001/new_open_source_tool/",
+          "domain": "self.technology",
+          "permalink": "/r/technology/comments/abc001/new_open_source_tool/",
+          "score": 245,
+          "upvote_ratio": 0.92,
+          "num_comments": 42,
+          "created_utc": 1738540800,
+          "is_self": true,
+          "over_18": false,
+          "stickied": false,
+          "is_video": false,
+          "thumbnail": "self",
+          "post_hint": "",
+          "link_flair_text": "Discussion"
+        }
+      },
+      {
+        "kind": "t3",
+        "data": {
+          "name": "t3_abc002",
+          "id": "abc002",
+          "subreddit": "technology",
+          "title": "Weekly Discussion Thread",
+          "author": "AutoModerator",
+          "selftext": "Weekly discussion thread",
+          "selftext_html": "",
+          "url": "https://www.reddit.com/r/technology/comments/abc002/weekly/",
+          "domain": "self.technology",
+          "permalink": "/r/technology/comments/abc002/weekly/",
+          "score": 15,
+          "upvote_ratio": 0.80,
+          "num_comments": 120,
+          "created_utc": 1738540000,
+          "is_self": true,
+          "over_18": false,
+          "stickied": true,
+          "is_video": false,
+          "thumbnail": "self",
+          "post_hint": "",
+          "link_flair_text": ""
+        }
+      },
+      {
+        "kind": "t3",
+        "data": {
+          "name": "t3_abc003",
+          "id": "abc003",
+          "subreddit": "technology",
+          "title": "Major security vulnerability found in popular library",
+          "author": "security_researcher",
+          "selftext": "",
+          "selftext_html": "",
+          "url": "https://example.com/security-advisory",
+          "domain": "example.com",
+          "permalink": "/r/technology/comments/abc003/major_security_vulnerability/",
+          "score": 1023,
+          "upvote_ratio": 0.97,
+          "num_comments": 198,
+          "created_utc": 1738537200,
+          "is_self": false,
+          "over_18": false,
+          "stickied": false,
+          "is_video": false,
+          "thumbnail": "https://example.com/thumb.jpg",
+          "post_hint": "link",
+          "link_flair_text": "Security"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+# Binary
+osmotic
+
+# SQLite
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test/build artifacts
+*.test
+*.out
+coverage.txt
+
+# Generated site output
+site/

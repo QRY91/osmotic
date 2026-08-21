@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Test Feed</title>
+    <link>https://example.com</link>
+    <description>A test RSS feed</description>
+    <item>
+      <title>First Post</title>
+      <link>https://example.com/post/1</link>
+      <guid>post-001</guid>
+      <description>Description of the first post</description>
+      <pubDate>Mon, 03 Feb 2026 10:00:00 +0000</pubDate>
+      <author>alice@example.com (Alice)</author>
+      <category>technology</category>
+      <category>testing</category>
+    </item>
+    <item>
+      <title>Second Post</title>
+      <link>https://example.com/post/2</link>
+      <guid>post-002</guid>
+      <description>Description of the second post</description>
+      <content:encoded><![CDATA[<p>Full content of the second post</p>]]></content:encoded>
+      <pubDate>Sun, 02 Feb 2026 14:30:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Third Post</title>
+      <link>https://example.com/post/3</link>
+      <description>Third post has no GUID, uses link as ID</description>
+      <pubDate>Sat, 01 Feb 2026 08:15:00 +0000</pubDate>
+    </item>
+  </channel>
+</rss>

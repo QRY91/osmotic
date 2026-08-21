@@ -1,0 +1,7 @@
+{
+  "report": "Q4 2025 Analysis",
+  "findings": [
+    {"entity": "Acme Corp", "category": "acquisition", "confidence": 0.9},
+    {"entity": "Widget Inc", "category": "target", "confidence": 0.85}
+  ]
+}

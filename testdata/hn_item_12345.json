@@ -1,0 +1,11 @@
+{
+  "id": 12345,
+  "type": "story",
+  "by": "dang",
+  "time": 1738540800,
+  "title": "Show HN: A new approach to text editors",
+  "url": "https://example.com/editor",
+  "score": 142,
+  "descendants": 53,
+  "kids": [12348, 12349]
+}
